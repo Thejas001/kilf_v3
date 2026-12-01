@@ -71,7 +71,7 @@ export function loadSession(force = false): Promise<Guest | null> {
   return pending;
 }
 
-export type AuthView = 'login' | 'register';
+export type AuthView = 'login' | 'register' | 'forgot';
 export interface AuthRequest {
   view?: AuthView;
   /** Shown above the form, e.g. why the popup opened. */
@@ -136,6 +136,17 @@ export async function login(email: string, password: string): Promise<Guest> {
   return j.guest;
 }
 
+/**
+ * Signs in (or signs up: the first Google sign-in creates the account) with a
+ * Google ID token from Google Identity Services. Same response as /login.
+ */
+export async function googleSignIn(credential: string): Promise<Guest> {
+  const j = await call('/google', { body: { credential } });
+  setTokens({ token: j.token, refreshToken: j.refreshToken });
+  publish(j.guest);
+  return j.guest;
+}
+
 /** The old refresh token dies on use, so the new pair is stored immediately. */
 async function refresh(): Promise<boolean> {
   const t = getTokens();
@@ -171,6 +182,10 @@ export async function logout() {
   } catch {}
   setTokens(null);
   publish(null);
+  // Stop Google from silently picking the same account on the next sign-in.
+  try {
+    window.google?.accounts.id.disableAutoSelect();
+  } catch {}
 }
 
 /** The backend revokes the refresh token, so the guest has to sign in again afterwards. */

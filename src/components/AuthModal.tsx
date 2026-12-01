@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { SmartLink } from './SmartLink';
 import { Icon } from './Icon';
 import { LimeButton } from './LimeButton';
+import { GoogleSignInButton } from './GoogleSignInButton';
 import * as auth from '@/lib/auth';
 import { PASSWORD_HINT, validPassword, type AuthRequest, type Guest } from '@/lib/auth';
 import { useGuest } from '@/lib/useGuest';
@@ -92,6 +93,7 @@ export function AuthDialog() {
   const success = useRef<Guest | null>(null);
   const [view, setView] = useState<View>('login');
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
   const [formError, setFormError] = useState('');
   const [notice, setNotice] = useState('');
   const [reason, setReason] = useState('');
@@ -105,6 +107,7 @@ export function AuthDialog() {
       setReason(d?.reason ?? '');
       success.current = null;
       go(d?.view ?? 'login');
+      setOpen(true);
       if (!dlg.current?.open) {
         dlg.current?.showModal();
         document.documentElement.classList.add('overflow-hidden');
@@ -180,6 +183,7 @@ export function AuthDialog() {
       ref={dlg}
       aria-labelledby="auth-title"
       onClose={() => {
+        setOpen(false);
         document.documentElement.classList.remove('overflow-hidden');
         window.dispatchEvent(new CustomEvent('kilf:auth-result', { detail: success.current }));
       }}
@@ -233,6 +237,25 @@ export function AuthDialog() {
               <p role={formError ? 'alert' : 'status'} className={`mt-5 border-l-4 px-4 py-3 text-sm font-semibold ${formError ? 'border-coral-ink bg-coral-soft text-coral-deep' : 'border-blue bg-sky text-navy'}`}>
                 {formError || notice}
               </p>
+            )}
+
+            {/*
+              Two ways in, side by side: "Continue with Google" (POST /api/auth/google) and the
+              email + password form below. A first Google sign-in creates the account; an email
+              already registered with a password gets linked, so either method reaches the same
+              account. Hidden (with the "or" divider) when NEXT_PUBLIC_GOOGLE_CLIENT_ID is unset
+              at build time, so set it in Vercel/Netlify too, not only in .env.local.
+              Only rendered while the dialog is open: GSI needs a visible container to size the button.
+            */}
+            {open && (view === 'login' || view === 'register') && (
+              <GoogleSignInButton onSignedIn={signedIn} onBusyChange={setBusy} className="mt-6 [@media(max-height:820px)]:mt-4" />
+            )}
+            {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID && (view === 'login' || view === 'register') && (
+              <div aria-hidden="true" className="mt-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted [@media(max-height:820px)]:mt-3">
+                <span className="h-px flex-1 bg-line" />
+                or
+                <span className="h-px flex-1 bg-line" />
+              </div>
             )}
 
             <div className="mt-6 grid gap-4 [@media(max-height:820px)]:mt-4 [@media(max-height:820px)]:gap-3">
