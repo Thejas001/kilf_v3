@@ -239,6 +239,14 @@ export function AuthDialog() {
               </p>
             )}
 
+            {/*
+              Two ways in, side by side: "Continue with Google" (POST /api/auth/google) and the
+              email + password form below. A first Google sign-in creates the account; an email
+              already registered with a password gets linked, so either method reaches the same
+              account. Hidden (with the "or" divider) when NEXT_PUBLIC_GOOGLE_CLIENT_ID is unset
+              at build time, so set it in Vercel/Netlify too, not only in .env.local.
+              Only rendered while the dialog is open: GSI needs a visible container to size the button.
+            */}
             {open && (view === 'login' || view === 'register') && (
               <GoogleSignInButton onSignedIn={signedIn} onBusyChange={setBusy} className="mt-6 [@media(max-height:820px)]:mt-4" />
             )}
