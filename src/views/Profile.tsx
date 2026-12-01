@@ -503,6 +503,8 @@ function ChangePassword() {
   const [f, setF] = useState({ current: '', next: '', confirm: '' });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  // Google-only accounts have no password; the backend says so with a 400.
+  const [noPassword, setNoPassword] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF((p) => ({ ...p, [k]: e.target.value }));
 
@@ -514,6 +516,7 @@ function ChangePassword() {
     if (f.confirm !== f.next) er.confirm = 'Passwords do not match.';
     setErrors(er);
     setError('');
+    setNoPassword(false);
     if (Object.keys(er).length) return;
     setBusy(true);
     try {
@@ -522,6 +525,7 @@ function ChangePassword() {
       auth.requireLogin('Password changed. Log in with your new password.');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not change your password.');
+      setNoPassword(err instanceof auth.AuthError && err.status === 400 && /google/i.test(err.message));
       setBusy(false);
     }
   }
@@ -533,7 +537,19 @@ function ChangePassword() {
         <Field label="Current password" type="password" autoComplete="current-password" value={f.current} onChange={set('current')} error={errors.current} />
         <Field label="New password" type="password" autoComplete="new-password" value={f.next} onChange={set('next')} error={errors.next} hint={PASSWORD_HINT} />
         <Field label="Confirm new password" type="password" autoComplete="new-password" value={f.confirm} onChange={set('confirm')} error={errors.confirm} />
-        {error && <Alert>{error}</Alert>}
+        {error && (
+          <Alert>
+            {error}
+            {noPassword && (
+              <>
+                {' '}
+                <button type="button" onClick={() => auth.openLogin('forgot')} className="font-semibold underline underline-offset-4">
+                  Set a password via Forgot password
+                </button>
+              </>
+            )}
+          </Alert>
+        )}
         <LimeButton type="submit" label={busy ? 'Updating…' : 'Update password'} disabled={busy} className="justify-self-start" />
       </form>
     </Card>
