@@ -12,6 +12,10 @@ export interface PassCardData {
   highlighted: boolean;
   price?: string;
   priceNote?: string;
+  /** When the pass admits entry, e.g. "Valid all 5 festival days · 10–14 Jan". */
+  validity?: string;
+  /** Tickets left, when the backend allows showing it. */
+  remaining?: number;
   buyUrl?: string;
   /** Set for live API tickets that are on sale: shows the in-page checkout. */
   checkout?: { ticketId: string; unitPrice: number; currency: string; maxQuantity?: number; requirements?: TicketRequirements };
@@ -65,6 +69,20 @@ export function PassCard({ p, index, hi, className = '' }: { p: PassCardData; in
               {p.priceNote}
             </span>
           )}
+        </p>
+      )}
+      {p.validity && (
+        <p className="mt-4 flex items-start gap-2 text-[0.95rem]" style={s.muted}>
+          <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-[0.2em] size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <rect x="2" y="3" width="12" height="11" rx="1" />
+            <path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" />
+          </svg>
+          <span>{p.validity}</span>
+        </p>
+      )}
+      {p.remaining != null && (
+        <p className="mt-3 text-[0.9rem] font-semibold" style={s.price} aria-live="polite">
+          <span lang="en">{p.remaining}</span> {p.remaining === 1 ? 'ticket' : 'tickets'} left
         </p>
       )}
       <ul className="mt-7 flex-1 border-t" style={s.rule}>
