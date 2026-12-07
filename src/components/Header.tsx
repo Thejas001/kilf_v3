@@ -22,10 +22,9 @@ export function Header() {
   const nav = [
     { href: '/about', label: t('nav.about') },
     { href: '/speakers', label: t('nav.speakers') },
-    { href: '/khasak', label: t('nav.theatre') },
     { href: '/passes', label: t('nav.passes') },
     { href: '/visit', label: t('nav.visit') },
-    { href: 'https://www.ticketcookie.com/event/khasakhinte-ithihasam-17', label: t('nav.theatres') },
+    { href: site.khasakTicketsUrl, label: t('nav.theatres') },
   ];
   // External links are used as-is; internal paths get the language prefix.
   const lp = (p: string) => (p.startsWith('/') ? localizePath(p, lang) : p);

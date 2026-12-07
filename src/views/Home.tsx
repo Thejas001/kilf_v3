@@ -251,7 +251,7 @@ export function Home({ lang }: Props) {
                 {t('home.khasak.quote')}
               </blockquote>
               <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <LimeButton href={lp('/passes')} label={t('cta.bookNow')} size="lg" />
+                <LimeButton href={site.khasakTicketsUrl} label={t('cta.bookNow')} size="lg" />
               </div>
               <p className="mt-4 max-w-md text-sm text-white/65">{t('home.khasak.bundle')}</p>
             </div>
