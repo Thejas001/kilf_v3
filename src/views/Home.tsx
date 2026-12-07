@@ -29,7 +29,7 @@ export function Home({ lang }: Props) {
   const speakers = getSpeakers()
     .filter((s) => s.data.featured)
     .sort((a, b) => a.data.order - b.data.order)
-    .slice(0, 8);
+    .slice(0, 16);
   const strands = getStrands().sort((a, b) => a.data.order - b.data.order);
 
   const facts = [
@@ -151,7 +151,7 @@ export function Home({ lang }: Props) {
           </div>
           <TextLink href={lp('/speakers')} label={t('cta.seeSpeakers')} tone="dark" />
         </div>
-        <ul className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-12" data-reveal-group>
+        <ul className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4 lg:gap-x-6 lg:gap-y-12" data-reveal-group>
           {speakers.map((s) => (
             <SpeakerCard key={s.id} name={s.data.name} role={s.data.role} photo={s.data.photo} lang="en" tone="dark" />
           ))}

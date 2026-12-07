@@ -3,7 +3,7 @@ name: "Blessy"
 role: "Film director · Storytelling"
 photo: "14_Blessy Film director ·.webp"
 categories: [cinema]
-order: 140
+order: 230
 featured: false
 status: proposed
 note: "Director of Kaazhcha, Thanmathra and Aadujeevitham – The Goat Life, his long-awaited adaptation of Benyamin’s novel."

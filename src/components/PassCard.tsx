@@ -94,19 +94,25 @@ export function PassCard({ p, index, hi, className = '' }: { p: PassCardData; in
         ))}
       </ul>
       <div className="mt-9">
-        {p.checkout ? (
-          <BuyButton name={p.name} {...p.checkout} />
-        ) : p.price && p.buyUrl ? (
-          <LimeButton href={p.buyUrl} label={`Buy · ${p.price}`} className="w-full" external />
-        ) : (
-          <>
-            <p className="eyebrow mb-4" style={s.muted}>
-              On sale soon
-            </p>
-            <LimeButton href="#notify" label="Notify me" className="w-full justify-between" />
-          </>
-        )}
+        <PassAction p={p} mutedStyle={s.muted} />
       </div>
     </li>
   );
 }
+
+/** Buy button for a pass: in-page checkout, external link, or "Notify me" when it isn't on sale yet. */
+export function PassAction({ p, mutedStyle }: { p: PassCardData; mutedStyle?: CSSProperties }) {
+  if (p.checkout) return <BuyButton name={p.name} {...p.checkout} />;
+  if (p.price && p.buyUrl) return <LimeButton href={p.buyUrl} label={`Buy · ${p.price}`} className="w-full" external />;
+  return (
+    <>
+      <p className="eyebrow mb-4 text-muted" style={mutedStyle}>
+        On sale soon
+      </p>
+      <LimeButton href="#notify" label="Notify me" className="w-full justify-between" />
+    </>
+  );
+}
+
+/** Numeric value of a display price like "₹1,500", for sorting. Passes without a price sort last. */
+export const priceValue = (p: PassCardData) => (p.price ? Number(p.price.replace(/[^\d.]/g, '')) || 0 : Infinity);
