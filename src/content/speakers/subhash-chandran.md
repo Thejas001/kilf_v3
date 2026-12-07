@@ -3,7 +3,7 @@ name: "Subhash Chandran"
 role: "Novelist · Malayalam literature"
 photo: "4_Subhash Chandran Novelist.webp"
 categories: [literature]
-order: 40
+order: 60
 featured: true
 status: proposed
 note: "Novelist and short-story writer whose Manushyanu Oru Aamukham (A Preface to Man), a novel spanning a century of Kerala life, won the Kendra Sahitya Akademi Award in 2014."

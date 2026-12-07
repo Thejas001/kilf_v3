@@ -8,6 +8,8 @@ export const site = {
   edition: 'The first edition',
   year: 2027,
   email: 'kilf2027@gmail.com',
+  /** Where Khasakkinte Ithihasam tickets are sold (header link and the home page's Book now). */
+  khasakTicketsUrl: 'https://www.ticketcookie.com/event/khasakhinte-ithihasam-17',
   organiser: 'Capital Media',
   socialHandle: 'kilf_27',
   socialUrl: 'https://www.instagram.com/kilf_27?srtk=ejUyMXVwcTl5ZTh6',

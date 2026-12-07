@@ -9,7 +9,7 @@ const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /**
- * Carousel. While hovered it advances one card at a time and loops at the end.
+ * Carousel. While hovered with a mouse it advances one card at a time and loops at the end (never on touch screens).
  * Each card's highlight (--t) follows its distance from the centre every frame, so the
  * next card blends into the blue position as it slides in while the previous one blends out.
  * On mobile a row of ticket stubs above the cards shows every pass at once, and the next
@@ -90,7 +90,10 @@ export function PassSlider({ passes }: { passes: PassCardData[] }) {
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timer = reduce ? 0 : window.setInterval(() => ref.current?.parentElement?.matches(':hover, :focus-within') && step(1), STEP_MS);
+    // Touch screens keep a "sticky" :hover after a tap, which made the cards drift on their own on phones.
+    // Only auto-advance for a real mouse pointer.
+    const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const timer = reduce || !mouse ? 0 : window.setInterval(() => ref.current?.parentElement?.matches(':hover, :focus-within') && step(1), STEP_MS);
     return () => clearInterval(timer);
   }, [step]);
 

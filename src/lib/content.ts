@@ -34,7 +34,7 @@ const speakerSchema = z.object({
   categories: z.array(z.enum(speakerCategories)).min(1),
   /** Lower numbers appear first. */
   order: z.number().default(100),
-  /** Show on the home page preview (first 12 by order). */
+  /** Show on the home page preview (first 16 by order). */
   featured: z.boolean().default(true),
   /** "proposed" until participation is confirmed. */
   status: z.enum(['proposed', 'confirmed']).default('proposed'),
