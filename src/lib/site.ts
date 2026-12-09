@@ -13,6 +13,9 @@ export const site = {
   organiser: 'Capital Media',
   socialHandle: 'kilf_27',
   socialUrl: 'https://www.instagram.com/kilf_27?srtk=ejUyMXVwcTl5ZTh6',
+  /** KILF × Gen Z, the youth department (/genz). */
+  genzHandle: 'kilf.life',
+  genzUrl: 'https://www.instagram.com/kilf.life',
   city: 'Kollam, Kerala',
   datesLabel: '31 December 2026 – 4 January 2027',
   datesShort: '31 Dec 2026 – 4 Jan 2027',

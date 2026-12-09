@@ -20,7 +20,8 @@ export interface RazorpayPayment {
 
 export interface CreatedBooking {
   booking: { id: string; bookingNumber: string; status: string; quantity: number; totalAmount: string; currency: string };
-  payment: RazorpayPayment;
+  /** null for free (₹0) bookings: the backend confirms them straight away, there is nothing to pay. */
+  payment: RazorpayPayment | null;
 }
 
 export interface ConfirmedBooking {
@@ -102,7 +103,17 @@ function normalizePayment(data: Obj): RazorpayPayment {
 
 export async function createBooking(ticketId: string, quantity: number, attendees: Attendee[], customer: Customer): Promise<CreatedBooking> {
   const data = await call<Obj>('/api/bookings', { ticketId, quantity, attendees, customer });
-  return { booking: data.booking as CreatedBooking['booking'], payment: normalizePayment(data) };
+  const booking = data.booking as CreatedBooking['booking'];
+  if (booking?.status === 'CONFIRMED') return { booking, payment: null };
+  return { booking, payment: normalizePayment(data) };
+}
+
+/** A booking with its issued tickets (GET /api/bookings/:number?email=). Used to show a free booking's tickets. */
+export async function getBooking(bookingNumber: string, email: string): Promise<ConfirmedBooking> {
+  const res = await fetch(`${base()}/api/bookings/${encodeURIComponent(bookingNumber)}?${new URLSearchParams({ email })}`);
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json?.success) throw new ApiError(json?.message || 'Could not load your booking.', res.status);
+  return json.data as ConfirmedBooking;
 }
 
 export interface ShowSession {

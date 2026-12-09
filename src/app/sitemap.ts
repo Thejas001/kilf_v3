@@ -16,7 +16,7 @@ const englishPaths = [
   '/programme',
   '/speakers',
   '/visit',
-  '/youth',
+  '/genz',
 ];
 
 // Malayalam pages that still fall back to English are noindexed, so keep

@@ -14,6 +14,13 @@ const nextConfig = {
     // next/image, so no remote/loader config is needed here.
   },
   // Proxy booking calls to the backend so the browser stays same-origin (no CORS).
+  // The Youth page became KILF × Gen Z.
+  async redirects() {
+    return [
+      { source: '/youth', destination: '/genz', permanent: true },
+      { source: '/ml/youth', destination: '/ml/genz', permanent: true },
+    ];
+  },
   async rewrites() {
     return [{ source: '/backend/:path*', destination: `${api}/:path*` }];
   },

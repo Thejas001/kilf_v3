@@ -11,8 +11,13 @@ export interface PassCardData {
   includes: string[];
   highlighted: boolean;
   price?: string;
+  /** Price before discount, shown struck through next to price. */
+  originalPrice?: string;
+  discountPercent?: number;
+  /** ₹0 pass: price reads "Free" and the card gets a highlighted "Free" badge and outline. */
+  isFree?: boolean;
   priceNote?: string;
-  /** When the pass admits entry, e.g. "Valid all 5 festival days · 10–14 Jan". */
+  /** Admin-picked valid dates, e.g. "Valid on 31 Dec – 4 Jan". */
   validity?: string;
   /** Tickets left, when the backend allows showing it. */
   remaining?: number;
@@ -44,16 +49,22 @@ export function PassCard({ p, index, hi, className = '' }: { p: PassCardData; in
   return (
     <li
       data-pass-card
-      className={['flex flex-col border-b border-r border-line p-8 sm:p-10', hi ? 'on-dark' : '', className].join(' ')}
+      className={['flex flex-col border-b border-r border-line p-8 sm:p-10', hi ? 'on-dark' : '', p.isFree ? 'pass-free' : '', className].join(' ')}
       style={{ '--t': hi ? 1 : 0, ...s.card } as CSSProperties}
     >
       <div className="flex items-start justify-between gap-4">
         <p className="eyebrow">
           <span lang="en">{String(index + 1).padStart(2, '0')}</span> / {p.audience}
         </p>
-        <span className="bg-lime px-2.5 py-1 text-[0.66rem] font-bold uppercase tracking-[0.14em] text-ink" style={s.badge} aria-hidden={!hi}>
-          Most complete
-        </span>
+        {p.isFree ? (
+          <span className="bg-lime px-2.5 py-1 text-[0.66rem] font-bold uppercase tracking-[0.14em] text-ink">
+            {p.originalPrice ? 'Now free' : 'Free entry'}
+          </span>
+        ) : (
+          <span className="bg-lime px-2.5 py-1 text-[0.66rem] font-bold uppercase tracking-[0.14em] text-ink" style={s.badge} aria-hidden={!hi}>
+            Most complete
+          </span>
+        )}
       </div>
       <h3 className="display mt-10 text-[2.2rem] sm:text-[2.5rem]">{p.name}</h3>
       <p className="mt-4 text-[1.02rem] leading-relaxed" style={s.muted}>
@@ -61,9 +72,19 @@ export function PassCard({ p, index, hi, className = '' }: { p: PassCardData; in
       </p>
       {p.price && (
         <p className="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          {p.originalPrice && (
+            <s className="numeral text-[1.6rem] leading-none sm:text-[1.8rem]" style={s.muted}>
+              <span className="sr-only">Was </span>
+              {p.originalPrice}
+            </s>
+          )}
           <span className="numeral text-[3.4rem] leading-none sm:text-[3.8rem]" style={s.price}>
+            {p.originalPrice && <span className="sr-only">Now </span>}
             {p.price}
           </span>
+          {p.discountPercent != null && !p.isFree && (
+            <span className="bg-lime px-2 py-0.5 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-ink">{p.discountPercent}% off</span>
+          )}
           {p.priceNote && (
             <span className="text-[0.95rem]" style={s.muted}>
               {p.priceNote}
@@ -78,11 +99,6 @@ export function PassCard({ p, index, hi, className = '' }: { p: PassCardData; in
             <path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" />
           </svg>
           <span>{p.validity}</span>
-        </p>
-      )}
-      {p.remaining != null && (
-        <p className="mt-3 text-[0.9rem] font-semibold" style={s.price} aria-live="polite">
-          <span lang="en">{p.remaining}</span> {p.remaining === 1 ? 'ticket' : 'tickets'} left
         </p>
       )}
       <ul className="mt-7 flex-1 border-t" style={s.rule}>

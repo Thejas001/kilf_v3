@@ -34,7 +34,8 @@ export function PassCompare({ passes }: { passes: PassCardData[] }) {
             {cols.map((p) => (
               <th key={p.id} scope="col" className="px-1 py-2 text-center font-semibold leading-tight">
                 {shortName(p.name)}
-                {p.price && <span className="mt-1 block font-semibold text-blue-bright">{p.price}</span>}
+                {p.originalPrice && <s className="mt-1 block text-xs text-muted">{p.originalPrice}</s>}
+                {p.price && <span className={`block font-semibold text-blue-bright ${p.originalPrice ? '' : 'mt-1'}`}>{p.price}</span>}
               </th>
             ))}
           </tr>
