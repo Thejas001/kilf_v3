@@ -17,6 +17,10 @@ const ticketSchema = z.object({
   description: z.string().nullish(),
   ticketType: z.string().nullish(),
   price: z.union([z.string(), z.number()]),
+  /** Price before discount, shown struck through; null = no discount. */
+  originalPrice: z.union([z.string(), z.number()]).nullish(),
+  /** Whole percent off; null = no discount. */
+  discountPercent: z.number().nullish(),
   currency: z.string().default('INR'),
   /** Null when the admin has hidden the remaining count for this ticket. */
   availableQuantity: z.number().nullish(),
@@ -29,6 +33,8 @@ const ticketSchema = z.object({
   minAge: z.number().nullish(),
   maxAge: z.number().nullish(),
   validity: validitySchema.nullish(),
+  /** Valid dates the admin picked on the ticket calendar (YYYY-MM-DD). Empty = show no dates. */
+  validDates: z.array(z.string()).nullish(),
 });
 const responseSchema = z.object({ success: z.boolean(), data: z.array(ticketSchema) });
 
@@ -58,6 +64,25 @@ export function isOnSale(t: Ticket, now = new Date()) {
   if (t.salesStart && new Date(t.salesStart) > now) return false;
   if (t.salesEnd && new Date(t.salesEnd) < now) return false;
   return true;
+}
+
+/**
+ * "Valid on 31 Dec – 4 Jan" from the admin-picked days; consecutive days merge into a range,
+ * separate ones are listed ("Valid on 31 Dec, 2 Jan & 4 Jan"). Undefined when none are set.
+ */
+export function validDatesText(days: string[] | null | undefined): string | undefined {
+  if (!days?.length) return undefined;
+  const sorted = [...new Set(days)].sort();
+  const runs: [string, string][] = [];
+  for (const d of sorted) {
+    const last = runs[runs.length - 1];
+    const next = last && new Date(Date.parse(`${last[1]}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+    if (last && next === d) last[1] = d;
+    else runs.push([d, d]);
+  }
+  const parts = runs.map(([a, b]) => (a === b ? formatDay(a) : formatRange(a, b)));
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} & ${parts[parts.length - 1]}` : parts[0];
+  return `Valid on ${list}`;
 }
 
 export type TicketValidity = z.infer<typeof validitySchema>;

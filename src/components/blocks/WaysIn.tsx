@@ -14,7 +14,7 @@ interface Props {
 const cards: { key: 'lit' | 'music' | 'youth' | 'stage'; href: string; surface: string; body: string; icon?: 'quote' | 'wave' }[] = [
   { key: 'lit', href: '/programme', surface: 'on-dark bg-blue text-white', body: 'text-white/85', icon: 'quote' },
   { key: 'music', href: '/programme#strands', surface: 'bg-coral text-ink', body: 'text-ink/80', icon: 'wave' },
-  { key: 'youth', href: '/youth', surface: 'bg-lime text-ink', body: 'text-ink/80' },
+  { key: 'youth', href: '/genz', surface: 'bg-lime text-ink', body: 'text-ink/80' },
   { key: 'stage', href: '/khasak', surface: 'bg-sky text-navy', body: 'text-navy/80' },
 ];
 
@@ -51,13 +51,19 @@ export function WaysIn({ lang = 'en' }: Props) {
                   ))}
                 </span>
               )}
-              <h3 className="display mt-auto pt-12 text-[2.05rem] sm:text-[2.45rem]">
+              <h3 lang={c.key === 'youth' ? 'en' : undefined} className="display mt-auto pt-12 text-[2.05rem] sm:text-[2.45rem]">
                 {t(`home.ways.${c.key}.h` as UIKey)}
                 <br />
                 {t(`home.ways.${c.key}.accent` as UIKey)}
               </h3>
               <p className={['mt-5 max-w-md text-[1.02rem] leading-relaxed', c.body].join(' ')}>{t(`home.ways.${c.key}.text` as UIKey)}</p>
               {c.key === 'lit' && <p className="eyebrow mt-8 text-white/90">{t('home.ways.lit.tags')}</p>}
+              {c.key === 'youth' && (
+                // The whole card is the link, so this is styled like a button rather than a nested <a>.
+                <span lang="en" className="mt-8 inline-flex min-h-12 w-fit items-center gap-2.5 bg-ink px-6 text-[0.95rem] font-semibold text-white transition-colors group-hover:bg-navy">
+                  {t('home.ways.youth.cta')} <span aria-hidden="true">↗</span>
+                </span>
+              )}
             </SmartLink>
           </li>
         ))}

@@ -7,7 +7,7 @@ import { PassSlider } from '@/components/PassSlider';
 import { PassCard } from '@/components/PassCard';
 import { PassAccordion } from '@/components/PassAccordion';
 import { PassCompare } from '@/components/PassCompare';
-import { fetchTickets, formatPrice, isOnSale, validityText } from '@/lib/tickets';
+import { fetchTickets, formatPrice, isOnSale, validDatesText } from '@/lib/tickets';
 
 interface Props {
   lang: Lang;
@@ -34,9 +34,14 @@ export async function Passes({ lang }: Props) {
             })(),
             highlighted: match?.data.highlighted ?? false,
             order: i,
-            price: formatPrice(t.price, t.currency),
+            // A ₹0 pass reads "Free"; with an original price set, the old price is shown crossed out.
+            price: Number(t.price) === 0 ? 'Free' : formatPrice(t.price, t.currency),
+            isFree: Number(t.price) === 0,
+            originalPrice: t.discountPercent != null && t.originalPrice != null ? formatPrice(t.originalPrice, t.currency) : undefined,
+            discountPercent: t.discountPercent ?? undefined,
             priceNote: match?.data.priceNote,
-            validity: validityText(t.validity),
+            // Only the dates the admin picked on the ticket calendar.
+            validity: validDatesText(t.validDates),
             remaining: onSale && t.showRemaining !== false && t.availableQuantity != null ? t.availableQuantity : undefined,
             buyUrl: onSale ? match?.data.buyUrl : undefined,
             checkout: onSale ? { ticketId: t.id, unitPrice: Number(t.price), currency: t.currency, maxQuantity: t.availableQuantity ?? undefined, requirements: { date: !!t.requiresDate, showSession: !!t.requiresShowSession, dateOfBirth: t.minAge != null || t.maxAge != null } } : undefined,

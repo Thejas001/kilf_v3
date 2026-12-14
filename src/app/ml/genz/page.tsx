@@ -1,12 +1,12 @@
 import { buildMetadata } from '@/lib/seo';
 import { FallbackNotice } from '@/components/FallbackNotice';
-import { Youth } from '@/views/Youth';
+import { GenZ } from '@/views/GenZ';
 
 export const metadata = buildMetadata({
   lang: 'ml',
-  path: '/youth',
-  title: 'Youth',
-  description: 'Youth. This stage is yours. Poetry slams, open mics, reels, rap nights and campus ambassadors at KILF 2027.',
+  path: '/genz',
+  title: 'KILF × Gen Z',
+  description: 'KILF × Gen Z. Your stage. Your pause. Discovering the future speakers, thinkers, poets and writers at KILF 2027, Kollam.',
 });
 
 export default function Page() {
@@ -14,7 +14,7 @@ export default function Page() {
     <>
       <FallbackNotice />
       <div lang="en">
-        <Youth lang="ml" />
+        <GenZ lang="ml" />
       </div>
     </>
   );

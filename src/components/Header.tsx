@@ -22,6 +22,7 @@ export function Header() {
   const nav = [
     { href: '/about', label: t('nav.about') },
     { href: '/speakers', label: t('nav.speakers') },
+    { href: '/genz', label: t('nav.genz') },
     { href: '/passes', label: t('nav.passes') },
     { href: '/visit', label: t('nav.visit') },
     { href: site.khasakTicketsUrl, label: t('nav.theatres') },

@@ -2,6 +2,7 @@ import { SmartLink } from '@/components/SmartLink';
 import { Logo } from './Logo';
 import { Placeholder } from './Placeholder';
 import { LimeButton } from './LimeButton';
+import { FooterTagline } from './FooterTagline';
 import RippleField from './motion/RippleField';
 import { site, isPlaceholder } from '@/lib/site';
 import { logoUrl } from '@/lib/images';
@@ -24,7 +25,7 @@ export async function Footer({ lang }: Props) {
         ['/programme', t('nav.programme')],
         ['/speakers', t('nav.speakers')],
         ['/khasak', t('nav.khasak')],
-        ['/youth', t('nav.youth')],
+        ['/genz', t('nav.genz')],
       ],
     },
     {
@@ -114,6 +115,16 @@ export async function Footer({ lang }: Props) {
                 )}
               </li>
               <li>
+                <a href={site.genzUrl} className="inline-flex min-h-10 items-center gap-2.5 text-white hover:text-lime" rel="noopener" target="_blank" aria-label={`KILF × Gen Z on Instagram: @${site.genzHandle}`}>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4.2" />
+                    <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                  @{site.genzHandle} <span className="text-white/60">· Gen Z</span>
+                </a>
+              </li>
+              <li>
                 <SmartLink href={lp('/contact')} className="inline-flex min-h-10 items-center text-white/90 hover:text-lime">
                   {t('nav.contact')}
                 </SmartLink>
@@ -123,7 +134,7 @@ export async function Footer({ lang }: Props) {
         </div>
 
         <div className="flex flex-col gap-4 border-t border-white/15 py-6 text-sm text-white/75 md:flex-row md:items-center md:justify-between">
-          <p>KILF 2027 · {lang === 'ml' ? 'വാക്കുകൾ ലോകത്തെ കണ്ടുമുട്ടുന്നിടം' : 'Where words meet the world'}</p>
+          <FooterTagline lang={lang} />
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <p>
               © 2027 {site.shortName}. {t('footer.rights')}

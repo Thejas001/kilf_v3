@@ -8,6 +8,7 @@ import {
   MAX_PER_BOOKING,
   confirmPayment,
   createBooking,
+  getBooking,
   getQuote,
   loadRazorpay,
   openCheckout,
@@ -77,6 +78,8 @@ export function BuyButton({ ticketId, name, unitPrice, currency, maxQuantity }: 
   const fmt = (n: number, digits = 0) =>
     new Intl.NumberFormat('en-IN', { style: 'currency', currency: cur, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
   const money = (n: number) => fmt(n, Number.isInteger(n) ? 0 : 2);
+  /** "Free" instead of ₹0. */
+  const price = (n: number) => (Number(n) === 0 ? 'Free' : money(n));
 
   useEffect(() => {
     const d = dialog.current;
@@ -166,8 +169,6 @@ export function BuyButton({ ticketId, name, unitPrice, currency, maxQuantity }: 
       };
       const attendeesFor = (who: Guest): Attendee[] => Array.from({ length: qty }, () => ({ name: who.name }));
 
-      if (!(await loadRazorpay())) throw new Error('Could not load the payment window. Check your connection and try again.');
-
       let created: CreatedBooking;
       try {
         created = await book(g, customerOf(g), attendeesFor(g));
@@ -178,6 +179,15 @@ export function BuyButton({ ticketId, name, unitPrice, currency, maxQuantity }: 
         if (!g) throw new Error('Your session expired. Log in again to finish your booking.');
         created = await book(g, customerOf(g), attendeesFor(g));
       }
+      if (!created.payment) {
+        // Free ticket: already confirmed and tickets issued, no payment step.
+        held.current = null;
+        const b = created.booking;
+        setResult(await getBooking(b.bookingNumber, g.email).catch(() => ({ ...b, ticketInstances: [] })));
+        setPhase('done');
+        return;
+      }
+      if (!(await loadRazorpay())) throw new Error('Could not load the payment window. Check your connection and try again.');
       setPaying(true);
       let paid: RazorpaySuccess | null;
       try {
@@ -219,7 +229,7 @@ export function BuyButton({ ticketId, name, unitPrice, currency, maxQuantity }: 
 
   return (
     <>
-      <LimeButton label={opening ? 'Checking…' : `Buy · ${fmt(unitPrice)}`} className="w-full" onClick={onBuy} disabled={opening} />
+      <LimeButton label={opening ? 'Checking…' : unitPrice === 0 ? 'Get free pass' : `Buy · ${fmt(unitPrice)}`} className="w-full" onClick={onBuy} disabled={opening} />
       {mounted &&
         createPortal(
           <dialog
@@ -255,7 +265,7 @@ export function BuyButton({ ticketId, name, unitPrice, currency, maxQuantity }: 
 
               {phase === 'done' && result ? (
                 <div className="bk-stagger px-7 py-7 sm:px-9">
-                  <p className="text-muted">{result.status === 'CONFIRMED' ? 'Payment received.' : 'Payment is being verified; your tickets will be emailed.'} Booking number</p>
+                  <p className="text-muted">{result.status !== 'CONFIRMED' ? 'Payment is being verified; your tickets will be emailed.' : Number(result.totalAmount) === 0 ? 'You’re booked. Your tickets are also emailed to you.' : 'Payment received.'} Booking number</p>
                   <p className="numeral mt-1 text-3xl text-blue-bright">{result.bookingNumber}</p>
                   <ul className="mt-6 grid gap-4 sm:grid-cols-2">
                     {result.ticketInstances?.map((t) => (
@@ -282,7 +292,7 @@ export function BuyButton({ ticketId, name, unitPrice, currency, maxQuantity }: 
                       <div>
                         <p className="font-semibold">{name}</p>
                         <p className="text-sm text-muted">
-                          {money(unit)} per ticket · <span className={soldOut ? 'font-semibold text-coral-ink' : ''}>{availability}</span>
+                          {Number(unit) === 0 ? 'Free' : `${money(unit)} per ticket`} · <span className={soldOut ? 'font-semibold text-coral-ink' : ''}>{availability}</span>
                         </p>
                       </div>
                       <div className="flex items-center gap-2 rounded-full bg-sky p-1" role="group" aria-label={`Quantity of ${name}`}>
@@ -299,7 +309,7 @@ export function BuyButton({ ticketId, name, unitPrice, currency, maxQuantity }: 
                     </div>
                     <p className="mt-3 flex justify-between border-t border-dashed border-line pt-3 text-sm">
                       <span className="text-muted">
-                        {qty} × {money(unit)} · max {max} per booking
+                        {qty} × {price(unit)} · max {max} per booking
                       </span>
                       <span className="font-semibold">{quote && !quoting ? money(quote.subtotalAmount) : fallback ? money(unitPrice * qty) : <Skel w="w-14" />}</span>
                     </p>
@@ -328,7 +338,7 @@ export function BuyButton({ ticketId, name, unitPrice, currency, maxQuantity }: 
                       <span className="eyebrow block text-muted">Total</span>
                       {quote && !quoting ? (
                         <span key={quote.totalAmount} className="bk-num numeral text-3xl text-blue-bright">
-                          {money(quote.totalAmount)}
+                          {price(quote.totalAmount)}
                         </span>
                       ) : fallback ? (
                         <span className="numeral text-3xl text-blue-bright">
@@ -339,7 +349,7 @@ export function BuyButton({ ticketId, name, unitPrice, currency, maxQuantity }: 
                         <span className="bk-shimmer mt-1 block h-8 w-28" />
                       )}
                     </p>
-                    <LimeButton type="submit" label={phase === 'working' ? 'Processing…' : soldOut ? 'Sold out' : 'Book now'} disabled={!canBook} />
+                    <LimeButton type="submit" label={phase === 'working' ? 'Processing…' : soldOut ? 'Sold out' : unitPrice === 0 ? 'Get free pass' : 'Book now'} disabled={!canBook} />
                   </div>
                 </form>
               )}
