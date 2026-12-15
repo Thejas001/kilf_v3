@@ -242,7 +242,7 @@ function BookingList({ guest, onOpen, passesHref }: { guest: Guest; onOpen: (n: 
                   <Info k="Booking ID" v={<span className="font-mono text-blue">{b.bookingNumber}</span>} />
                   <Info k="Tickets" v={`${b.quantity}`} />
                   <Info k="Booked on" v={fmtDate(b.bookedAt) || '—'} />
-                  <Info k="Valid" v={validity(b)} />
+                  {validity(b) && <Info k="Valid" v={validity(b)} />}
                   <Info k="Payment" v={<Chip value={b.paymentStatus} />} />
                   <Info k="Total" v={money(b.totalAmount, b.currency)} />
                 </dl>
@@ -339,7 +339,7 @@ function BookingDetail({ guest, bookingNumber, onBack }: { guest: Guest; booking
               <Info k="Ticket type" v={b.ticketType ? pretty(b.ticketType) : b.ticketName} />
               <Info k="Tickets" v={b.quantity} />
               <Info k="Booked on" v={fmtDate(b.bookedAt, true) || '—'} />
-              <Info k="Valid" v={validity(b)} />
+              {validity(b) && <Info k="Valid" v={validity(b)} />}
               {b.customer?.name && <Info k="Booked by" v={b.customer.name} />}
               {b.customer?.phone && <Info k="Phone" v={b.customer.phone} />}
             </dl>
@@ -401,7 +401,7 @@ function TicketCard({ b, t, n, busy, onDownload }: { b: MyBooking; t: TicketInst
         )}
         <p className="mt-3 break-all font-mono text-sm font-semibold text-blue">{t.ticketNumber}</p>
         <p className="mt-2 font-semibold text-navy">{t.attendeeName || b.customer?.name || 'Attendee'}</p>
-        <p className="text-sm text-muted">Valid {validity(b, t)}</p>
+        {validity(b, t) && <p className="text-sm text-muted">Valid {validity(b, t)}</p>}
         {t.showSession && <p className="text-sm text-muted">{t.showSession}</p>}
       </div>
       {onDownload && (
