@@ -4,7 +4,7 @@ role: "Novelist · New voices"
 photo: "7_Akhil P..webp"
 categories: [literature]
 order: 90
-featured: true
+featured: false
 status: proposed
 note: "A voice of the new generation: his novel Ram C/O Anandhi became a bestseller with young readers, and he co-wrote the film 2018."
 ---

@@ -3,8 +3,8 @@ name: "Salma"
 role: "Poet · Novelist"
 photo: "salma.webp"
 categories: [literature]
-order: 100
-featured: false
+order: 6
+featured: true
 status: proposed
 note: "Tamil poet and novelist whose novel The Hour Past Midnight drew on the lives of women in her village; her own story is told in the documentary Salma."
 ---

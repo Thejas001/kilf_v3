@@ -107,31 +107,15 @@
         "highlight": true
       },
       {
-        "start": "11:00",
-        "end": "12:30",
-        "title": "From notebook to novel",
-        "description": "A hands-on workshop for first-time writers with the author of the bestselling Ram C/O Anandhi. Limited places.",
-        "venue": "8point",
-        "strand": "literature",
-        "format": "workshop",
-        "speakers": [
-          "akhil-p-dharmajan"
-        ],
-        "guests": [],
-        "language": "Malayalam",
-        "highlight": false
-      },
-      {
         "start": "11:30",
         "end": "12:30",
         "title": "Short story, long life",
-        "description": "Two masters of the form on why the Malayalam short story keeps reinventing itself, from Bhaskara Pattelar to Biriyani.",
+        "description": "A master of the form on why the Malayalam short story keeps reinventing itself, from Bhaskara Pattelar to Biriyani.",
         "venue": "sngcc",
         "strand": "literature",
         "format": "conversation",
         "speakers": [
-          "zacharia",
-          "santhosh-echikkanam"
+          "zacharia"
         ],
         "guests": [],
         "language": "Malayalam",
@@ -288,22 +272,6 @@
         "highlight": false
       },
       {
-        "start": "14:00",
-        "end": "15:15",
-        "title": "Jallikattu: when a story breaks loose",
-        "description": "The director and the writer on turning the short story Maoist into Jallikattu, a film that ran wild across the world’s festivals.",
-        "venue": "sngcc",
-        "strand": "cinema",
-        "format": "conversation",
-        "speakers": [
-          "lijo-jose-pellissery",
-          "s-hareesh"
-        ],
-        "guests": [],
-        "language": "Malayalam",
-        "highlight": true
-      },
-      {
         "start": "15:00",
         "end": "16:30",
         "title": "Carry a poem across",
@@ -406,21 +374,6 @@
     ],
     "sessions": [
       {
-        "start": "06:30",
-        "end": "07:45",
-        "title": "Sunrise with Sri M",
-        "description": "The author of Apprenticed to a Himalayan Master on walking, listening and the journey within, followed by a few minutes of shared silence by the lake.",
-        "venue": "8point",
-        "strand": "ideas",
-        "format": "conversation",
-        "speakers": [
-          "sri-m"
-        ],
-        "guests": [],
-        "language": "English",
-        "highlight": false
-      },
-      {
         "start": "10:00",
         "end": "11:00",
         "title": "The world is a classroom",
@@ -498,14 +451,13 @@
         "start": "15:30",
         "end": "16:45",
         "title": "Freedom to write",
-        "description": "Three writers who have never been afraid of an argument, on courage, censorship and the reader’s right to disagree.",
+        "description": "Two writers who have never been afraid of an argument, on courage, censorship and the reader’s right to disagree.",
         "venue": "sngcc",
         "strand": "ideas",
         "format": "panel",
         "speakers": [
           "zacharia",
-          "sara-joseph",
-          "santhosh-echikkanam"
+          "sara-joseph"
         ],
         "guests": [],
         "language": "Malayalam",
@@ -586,21 +538,6 @@
         "highlight": false
       },
       {
-        "start": "10:00",
-        "end": "11:00",
-        "title": "A life on stage and screen",
-        "description": "From his father N. N. Pillai’s theatre to the centenarian he played in Pookkaalam: the actor on a lifetime of performing.",
-        "venue": "sngcc",
-        "strand": "theatre",
-        "format": "conversation",
-        "speakers": [
-          "vijayaraghavan"
-        ],
-        "guests": [],
-        "language": "Malayalam",
-        "highlight": true
-      },
-      {
         "start": "11:00",
         "end": "13:00",
         "title": "Screenwriting from books: a masterclass",
@@ -664,13 +601,12 @@
         "start": "17:00",
         "end": "18:15",
         "title": "Three generations, one language",
-        "description": "The closing conversation: three novelists from three generations on where the Malayalam novel came from, and where it goes next.",
+        "description": "The closing conversation: on where the Malayalam novel came from, and where it goes next.",
         "venue": "sngcc",
         "strand": "literature",
         "format": "panel",
         "speakers": [
-          "subhash-chandran",
-          "akhil-p-dharmajan"
+          "subhash-chandran"
         ],
         "guests": [],
         "language": "Malayalam",

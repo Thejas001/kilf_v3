@@ -15,6 +15,7 @@ import Marquee from '@/components/motion/Marquee';
 import { HomeScroll } from './HomeScroll';
 import { getSpeakers, getStrands } from '@/lib/content';
 import { site } from '@/lib/site';
+import { asset } from '@/lib/images';
 import { useTranslations, localizePath, type Lang, type UIKey } from '@/i18n/ui';
 
 interface Props {
@@ -26,8 +27,17 @@ export function Home({ lang }: Props) {
   const lp = (p: string) => localizePath(p, lang);
   const ml = lang === 'ml';
 
+  // Guests of honour: shown in their own row under the speakers, not in the grid.
+  const guests = [
+    { id: 'v-d-satheesan', name: 'V.D. Satheesan', role: 'Chief Minister of Kerala' },
+    { id: 'p-c-vishnunadh', name: 'P.C. Vishnunath', role: 'Minister for Tourism & Culture' },
+    { id: 'bindhu-krishna', name: 'Bindu Krishna', role: 'Minister for Labour and Women & Child Development' },
+    { id: 'shibu-baby-john', name: 'Shibu Baby John', role: 'Minister for Forests' },
+  ];
+  const guestIds = new Set(guests.map((g) => g.id));
+
   const speakers = getSpeakers()
-    .filter((s) => s.data.featured)
+    .filter((s) => s.data.featured && !guestIds.has(s.id))
     .sort((a, b) => a.data.order - b.data.order)
     .slice(0, 16);
   const strands = getStrands().sort((a, b) => a.data.order - b.data.order);
@@ -156,6 +166,29 @@ export function Home({ lang }: Props) {
             <SpeakerCard key={s.id} name={s.data.name} role={s.data.role} photo={s.data.photo} lang="en" tone="dark" />
           ))}
         </ul>
+
+        <div className="mt-20 border-t border-white/15 pt-12" aria-labelledby="guests-h">
+          <h3 id="guests-h" className="eyebrow text-coral">
+            {t('home.guests.h')}
+          </h3>
+          <ul className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+            {guests.map((g) => (
+              <li key={g.id} className="flex items-center gap-4">
+                <img
+                  src={asset(`speakers/${g.id}.webp`).src}
+                  alt={`Portrait of ${g.name}`}
+                  className="size-20 shrink-0 rounded-full object-cover ring-[3px] ring-coral sm:size-24"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div lang="en">
+                  <p className="font-display text-[1.12rem] font-semibold leading-tight tracking-[-0.02em] text-white sm:text-[1.2rem]">{g.name}</p>
+                  <p className="mt-1 text-[0.9rem] leading-snug text-mist">{g.role}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       {/* 03 · Ways in */}

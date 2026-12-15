@@ -4,7 +4,7 @@ role: "Actor · Cinema"
 photo: "17_Vijayaragavan.webp"
 categories: [cinema]
 order: 260
-featured: true
+featured: false
 status: proposed
 note: "Actor of stage and screen, and son of the playwright N. N. Pillai. His role as a centenarian in Pookkaalam (2023) was widely acclaimed."
 ---
