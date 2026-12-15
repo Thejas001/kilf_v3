@@ -30,8 +30,23 @@ export const fmtDate = (d?: string, withTime = false) => {
   if (isNaN(+t)) return d;
   return t.toLocaleString('en-IN', withTime ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' });
 };
-export const validity = (b: MyBooking, t?: TicketInstance) =>
-  t?.validDate ? fmtDate(t.validDate) : b.validFrom ? `${fmtDate(b.validFrom)}${b.validTo ? ` – ${fmtDate(b.validTo)}` : ''}` : '31 Dec 2026 – 4 Jan 2027';
+/** Calendar day (YYYY-MM-DD) in festival time, so "past" flips at midnight in Kollam. */
+const istDay = (d: string | Date) => {
+  const t = new Date(d);
+  return isNaN(+t) ? undefined : new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(t);
+};
+/** True when the given day has already ended. */
+export const isPastDay = (d?: string) => {
+  const day = d ? istDay(d) : undefined;
+  return !!day && day < istDay(new Date())!;
+};
+
+/** When a ticket admits entry. Empty string when those dates are already over, so callers hide the line. */
+export const validity = (b: MyBooking, t?: TicketInstance) => {
+  if (t?.validDate) return isPastDay(t.validDate) ? '' : fmtDate(t.validDate);
+  if (b.validFrom) return isPastDay(b.validTo || b.validFrom) ? '' : `${fmtDate(b.validFrom)}${b.validTo ? ` – ${fmtDate(b.validTo)}` : ''}`;
+  return '31 Dec 2026 – 4 Jan 2027';
+};
 
 /** One A6-ish page per ticket, saved as KILF-<booking>.pdf. jsPDF is loaded only when asked for. */
 export async function downloadTickets(b: MyBooking, only?: TicketInstance) {
@@ -66,7 +81,7 @@ export async function downloadTickets(b: MyBooking, only?: TicketInstance) {
 
     const rows: [string, string][] = [
       ['Attendee', t.attendeeName || b.customer?.name || '—'],
-      ['Valid', validity(b, t)],
+      ...(validity(b, t) ? [['Valid', validity(b, t)] as [string, string]] : []),
       ...(t.showSession ? [['Show', t.showSession] as [string, string]] : []),
       ['Booking', b.bookingNumber],
       ['Status', t.status],

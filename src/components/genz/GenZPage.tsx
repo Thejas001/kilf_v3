@@ -39,16 +39,22 @@ function Ill({ name }: { name: keyof typeof illustrations }) {
   return <span style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: illustrations[name] }} />;
 }
 
-const subnav: [string, string][] = [
-  ['top', 'Overview'],
-  ['programme', 'What’s on'],
-  ['register', 'Register'],
-  ['compete', 'Compete'],
-  ['learn', 'Learn & culture'],
-  ['vol', 'Volunteer'],
-  ['dates', 'Dates'],
-  ['faq', 'FAQ'],
-];
+/** Sections hidden for now. Set to true to bring them (and their section-nav links) back. */
+const SHOW_COMPETE = false;
+const SHOW_LEARN = false;
+
+const subnav: [string, string][] = (
+  [
+    ['top', 'Overview'],
+    ['programme', 'What’s on'],
+    ['register', 'Register'],
+    ['compete', 'Compete'],
+    ['learn', 'Learn & culture'],
+    ['vol', 'Volunteer'],
+    ['dates', 'Dates'],
+    ['faq', 'FAQ'],
+  ] as [string, string][]
+).filter(([id]) => (id !== 'compete' || SHOW_COMPETE) && (id !== 'learn' || SHOW_LEARN));
 
 const marquee = ['DEBATE', 'POETRY', 'DISCUSSIONS', 'WRITING', 'READING', 'COSPLAY', 'OPEN MIC', 'GAMES', 'CREATORS', 'CULTURE ZONES'];
 
@@ -369,7 +375,13 @@ export function GenZPage({ qrSvg, instagramUrl }: Props) {
       return;
     }
     if (!pass) {
-      setErrMsg(options === null ? 'Registration is not available right now. Please try again in a moment.' : 'Choose a registration type.');
+      setErrMsg(
+        options === null
+          ? 'Could not reach the registration server. Check your connection and try again.'
+          : passes.length
+            ? 'Choose a registration type above.'
+            : 'Registration hasn’t opened yet. Please check back soon.',
+      );
       setStatus('error');
       return;
     }
@@ -723,7 +735,7 @@ export function GenZPage({ qrSvg, instagramUrl }: Props) {
                 <label className="gz-consent">
                   <input type="checkbox" required /> I agree to receive updates about KILF 2027 and to the event rules.
                 </label>
-                <button className="gz-btn" type="submit" disabled={status === 'sending' || !pass}>
+                <button className="gz-btn" type="submit" disabled={status === 'sending' || options === undefined}>
                   {status === 'sending' ? 'Sending…' : !price || price.isFree ? 'Register free ↗' : `Register & pay ${rupees(price.now)} ↗`}
                 </button>
                 {status === 'error' && (
@@ -737,6 +749,7 @@ export function GenZPage({ qrSvg, instagramUrl }: Props) {
         </div>
       </section>
 
+      {SHOW_COMPETE && (
       <section className="gz-sec" id="compete" aria-labelledby="gz-comp-h">
         <div className="gz-wrap">
           <div className="gz-head">
@@ -779,7 +792,9 @@ export function GenZPage({ qrSvg, instagramUrl }: Props) {
           </div>
         </div>
       </section>
+      )}
 
+      {SHOW_LEARN && (
       <section className="gz-sec gz-alt" id="learn" aria-labelledby="gz-learn-h">
         <div className="gz-wrap">
           <p className="gz-lab">Learn & culture</p>
@@ -805,6 +820,7 @@ export function GenZPage({ qrSvg, instagramUrl }: Props) {
           </div>
         </div>
       </section>
+      )}
 
       <section className="gz-sec" id="join" aria-labelledby="gz-amb-h">
         <div className="gz-wrap">

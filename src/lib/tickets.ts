@@ -68,11 +68,14 @@ export function isOnSale(t: Ticket, now = new Date()) {
 
 /**
  * "Valid on 31 Dec – 4 Jan" from the admin-picked days; consecutive days merge into a range,
- * separate ones are listed ("Valid on 31 Dec, 2 Jan & 4 Jan"). Undefined when none are set.
+ * separate ones are listed ("Valid on 31 Dec, 2 Jan & 4 Jan"). Past days are left out; undefined when none remain.
  */
 export function validDatesText(days: string[] | null | undefined): string | undefined {
-  if (!days?.length) return undefined;
-  const sorted = [...new Set(days)].sort();
+  // Only upcoming days: drop any that are already over (festival time).
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+  const upcoming = (days ?? []).filter((d) => d >= today);
+  if (!upcoming.length) return undefined;
+  const sorted = [...new Set(upcoming)].sort();
   const runs: [string, string][] = [];
   for (const d of sorted) {
     const last = runs[runs.length - 1];
