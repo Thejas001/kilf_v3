@@ -4,7 +4,7 @@ role: "IAS · District Collector, Kollam"
 photo: "annie-jula-thomas.webp"
 categories: [history-ideas]
 order: 320
-featured: true
+featured: false
 status: proposed
 note: "A 2018-batch IAS officer of the Kerala cadre, District Collector of Kollam since May 2026. She earlier served in the Industries Department and as Director of Coir Development."
 ---

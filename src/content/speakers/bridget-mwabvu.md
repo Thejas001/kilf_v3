@@ -3,8 +3,8 @@ name: "Bridget Mwabvu"
 role: "Sustainability researcher"
 photo: "bridget-mwabvu.webp"
 categories: [history-ideas]
-order: 340
-featured: false
+order: 15
+featured: true
 status: proposed
 note: "Zimbabwean researcher in sustainable agriculture, food and water security and ecosystem health, affiliated with Amrita Vishwa Vidyapeetham. Her work spans Africa, the Middle East and India."
 ---

@@ -95,6 +95,7 @@ const en = {
   'home.voices.h': 'Voices without',
   'home.voices.accent': 'borders.',
   'home.voices.note': 'Proposed line-up · participation subject to confirmation',
+  'home.guests.h': 'Guests of honour',
 
   'home.strands.chapter': 'Strands',
   'home.strands.h': 'Find your',
@@ -369,6 +370,7 @@ const ml: Partial<Record<UIKey, string>> = {
   'home.voices.h': 'അതിരുകളില്ലാത്ത',
   'home.voices.accent': 'ശബ്ദങ്ങൾ.',
   'home.voices.note': 'നിർദ്ദിഷ്ട പട്ടിക · പങ്കാളിത്തം സ്ഥിരീകരണത്തിന് വിധേയം',
+  'home.guests.h': 'വിശിഷ്ടാതിഥികൾ',
 
   'home.strands.chapter': 'വിഭാഗങ്ങൾ',
   'home.strands.h': 'നിങ്ങളുടെ ശബ്ദം',

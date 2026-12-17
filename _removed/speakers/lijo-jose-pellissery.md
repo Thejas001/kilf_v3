@@ -4,7 +4,7 @@ role: "Filmmaker · Cinema"
 photo: "16_Lijo Jose pel.webp"
 categories: [cinema]
 order: 250
-featured: true
+featured: false
 status: proposed
 note: "Director of Angamaly Diaries, Ee.Ma.Yau, Jallikattu and Nanpakal Nerathu Mayakkam, and one of the boldest voices in Indian cinema."
 ---
