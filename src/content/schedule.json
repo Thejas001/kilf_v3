@@ -92,21 +92,6 @@
         "highlight": false
       },
       {
-        "start": "10:00",
-        "end": "11:00",
-        "title": "The Malayali in the mirror",
-        "description": "The author of Manushyanu Oru Aamukham (A Preface to Man), winner of the Sahitya Akademi Award, on a novel that spans a century of Kerala life, and what it says about us.",
-        "venue": "sngcc",
-        "strand": "literature",
-        "format": "conversation",
-        "speakers": [
-          "subhash-chandran"
-        ],
-        "guests": [],
-        "language": "Malayalam",
-        "highlight": true
-      },
-      {
         "start": "11:30",
         "end": "12:30",
         "title": "Short story, long life",
@@ -120,21 +105,6 @@
         "guests": [],
         "language": "Malayalam",
         "highlight": false
-      },
-      {
-        "start": "14:00",
-        "end": "15:00",
-        "title": "Meesha: a novel and its storm",
-        "description": "The JCB Prize-winning novelist on writing Meesha (Moustache), the storm that met it, and what a novel owes its readers.",
-        "venue": "sngcc",
-        "strand": "literature",
-        "format": "conversation",
-        "speakers": [
-          "s-hareesh"
-        ],
-        "guests": [],
-        "language": "Malayalam",
-        "highlight": true
       },
       {
         "start": "15:00",
@@ -181,23 +151,6 @@
         "highlight": false
       },
       {
-        "start": "18:00",
-        "end": "19:30",
-        "title": "Kavi Arangu: poetry without borders",
-        "description": "The Tamil poet and seven-time National Award-winning lyricist reads with Malayalam poets: two languages, one evening of verse.",
-        "venue": "sngcc",
-        "strand": "literature",
-        "format": "performance",
-        "speakers": [
-          "vairamuthu"
-        ],
-        "guests": [
-          "Malayalam poets (invited)"
-        ],
-        "language": "Bilingual",
-        "highlight": true
-      },
-      {
         "start": "19:00",
         "title": "Khasakkinte Ithihasam: opening night",
         "description": "O. V. Vijayan’s novel as immersive theatre, directed by Deepan Sivaraman: a world you walk into. Evening performance; exact time to be confirmed. Ticketed separately: ₹1,500, or ₹1,600 with a Festival Pass for all five days.",
@@ -242,21 +195,6 @@
         "highlight": false
       },
       {
-        "start": "10:00",
-        "end": "11:00",
-        "title": "Aalahayude Penmakkal, and after",
-        "description": "One of Malayalam’s boldest novelists on women, faith, the land, and the lives her novels bring to the centre.",
-        "venue": "sngcc",
-        "strand": "literature",
-        "format": "conversation",
-        "speakers": [
-          "sara-joseph"
-        ],
-        "guests": [],
-        "language": "Malayalam",
-        "highlight": true
-      },
-      {
         "start": "11:00",
         "end": "12:30",
         "title": "Publishers’ table: the future of the book",
@@ -284,21 +222,6 @@
           "Poet-translators (invited)"
         ],
         "language": "Bilingual",
-        "highlight": false
-      },
-      {
-        "start": "15:30",
-        "end": "16:30",
-        "title": "Travancore, retold",
-        "description": "The historian behind The Ivory Throne on queens, courts and the art of writing history that people actually want to read.",
-        "venue": "sngcc",
-        "strand": "ideas",
-        "format": "conversation",
-        "speakers": [
-          "manu-s-pillai"
-        ],
-        "guests": [],
-        "language": "English",
         "highlight": false
       },
       {
@@ -374,21 +297,6 @@
     ],
     "sessions": [
       {
-        "start": "10:00",
-        "end": "11:00",
-        "title": "The world is a classroom",
-        "description": "The creator of Sancharam on travelling to over a hundred countries with a camera, and what Kerala can learn from the world.",
-        "venue": "sngcc",
-        "strand": "ideas",
-        "format": "conversation",
-        "speakers": [
-          "santhosh-george-kulangara"
-        ],
-        "guests": [],
-        "language": "Malayalam",
-        "highlight": true
-      },
-      {
         "start": "11:00",
         "end": "13:00",
         "title": "Kerala murals: a hands-on workshop",
@@ -402,36 +310,6 @@
         ],
         "language": "Malayalam",
         "highlight": false
-      },
-      {
-        "start": "11:30",
-        "end": "12:30",
-        "title": "Quilon: the port that named a calendar",
-        "description": "Kollam’s thousand-year story: the port Marco Polo called Coilum, traders from China and Arabia, and the Kollam Era that still dates the Malayalam calendar.",
-        "venue": "sngcc",
-        "strand": "ideas",
-        "format": "conversation",
-        "speakers": [
-          "manu-s-pillai"
-        ],
-        "guests": [],
-        "language": "English",
-        "highlight": true
-      },
-      {
-        "start": "14:00",
-        "end": "15:15",
-        "title": "Aadujeevitham: sixteen years to film a novel",
-        "description": "The director on bringing Benyamin’s novel of survival in the desert to the screen as The Goat Life, a journey that took sixteen years.",
-        "venue": "sngcc",
-        "strand": "cinema",
-        "format": "conversation",
-        "speakers": [
-          "blessy"
-        ],
-        "guests": [],
-        "language": "Malayalam",
-        "highlight": true
       },
       {
         "start": "15:00",
@@ -451,13 +329,12 @@
         "start": "15:30",
         "end": "16:45",
         "title": "Freedom to write",
-        "description": "Two writers who have never been afraid of an argument, on courage, censorship and the reader’s right to disagree.",
+        "description": "A writer who has never been afraid of an argument, on courage, censorship and the reader’s right to disagree.",
         "venue": "sngcc",
         "strand": "ideas",
         "format": "panel",
         "speakers": [
-          "zacharia",
-          "sara-joseph"
+          "zacharia"
         ],
         "guests": [],
         "language": "Malayalam",
@@ -482,12 +359,11 @@
         "start": "18:00",
         "end": "20:00",
         "title": "Words for music",
-        "description": "The lyricist and the composer on how a song is made, where the words end and the tune begins, with live performances of songs old and new.",
+        "description": "The composer on how a song is made, where the words end and the tune begins, with live performances of songs old and new.",
         "venue": "sngcc",
         "strand": "music",
         "format": "performance",
         "speakers": [
-          "vairamuthu",
           "ouseppachan"
         ],
         "guests": [],
@@ -596,21 +472,6 @@
         ],
         "language": "Malayalam",
         "highlight": false
-      },
-      {
-        "start": "17:00",
-        "end": "18:15",
-        "title": "Three generations, one language",
-        "description": "The closing conversation: on where the Malayalam novel came from, and where it goes next.",
-        "venue": "sngcc",
-        "strand": "literature",
-        "format": "panel",
-        "speakers": [
-          "subhash-chandran"
-        ],
-        "guests": [],
-        "language": "Malayalam",
-        "highlight": true
       },
       {
         "start": "18:30",
