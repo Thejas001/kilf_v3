@@ -9,7 +9,7 @@ interface Props {
 
 const rows = [
   { key: 'register', href: '/get-involved#register' },
-  { key: 'exhibit', href: '/get-involved#exhibit' },
+  { key: 'exhibit', href: '/get-involved?type=exhibit#register' },
   { key: 'partner', href: '/partners' },
 ] as const;
 
