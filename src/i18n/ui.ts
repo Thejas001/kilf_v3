@@ -41,6 +41,7 @@ const en = {
 
   'cta.register': 'Register',
   'cta.bookPass': 'Book Pass',
+  'cta.spotRegistration': 'Spot Registration',
   'cta.bookNow': 'Book now',
   'cta.explore': 'Explore the programme',
   'cta.notify': 'Notify me',
@@ -316,6 +317,7 @@ const ml: Partial<Record<UIKey, string>> = {
 
   'cta.register': 'രജിസ്റ്റർ ചെയ്യൂ',
   'cta.bookPass': 'പാസ് ബുക്ക് ചെയ്യൂ',
+  'cta.spotRegistration': 'സ്പോട്ട് രജിസ്ട്രേഷൻ',
   'cta.bookNow': 'ഇപ്പോൾ ബുക്ക് ചെയ്യൂ',
   'cta.explore': 'പരിപാടികൾ കാണാം',
   'cta.notify': 'അറിയിപ്പ് നേടാം',

@@ -86,8 +86,9 @@ export function Home({ lang }: Props) {
             <p className="hero-in mt-2 max-w-md text-lg leading-relaxed text-navy/75" style={{ '--d': '0.22s' } as React.CSSProperties}>
               {t('home.water')}
             </p>
-            <div className="hero-in mt-9 flex flex-wrap items-center gap-x-8 gap-y-5" style={{ '--d': '0.28s' } as React.CSSProperties}>
+            <div className="hero-in mt-9 flex flex-wrap items-center gap-x-4 gap-y-4" style={{ '--d': '0.28s' } as React.CSSProperties}>
               <LimeButton href={lp('/passes')} label={t('cta.bookPass')} size="lg" />
+              <LimeButton href={lp('/get-involved#register')} label={t('cta.spotRegistration')} variant="ghost" size="lg" />
             </div>
             <p className="hero-in mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-1" style={{ '--d': '0.36s' } as React.CSSProperties}>
               <span className="eyebrow">{t('site.dates')}</span>

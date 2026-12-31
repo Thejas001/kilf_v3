@@ -12,7 +12,7 @@ interface Props {
 }
 
 const next: [string, string][] = [
-  ['Send the form', 'It takes about a minute. Tell us what you’d like to do.'],
+  ['Send the form', 'It takes about a minute. Tell us a little about you.'],
   ['We write back', 'By email or WhatsApp, with the options that fit you.'],
   ['Before the festival', 'You’ll get a short briefing on your role, your days and who to ask.'],
   ['The five days', 'Be part of the first chapter, from the inside.'],
@@ -21,7 +21,7 @@ const next: [string, string][] = [
 export function GetInvolved({ lang }: Props) {
   const lp = (p: string) => localizePath(p, lang);
   const tabs: [string, string, string, string][] = [
-    ['register', 'pen', 'Register', '#register'],
+    ['register', 'pen', 'Register', '?type=register#register'],
     ['exhibit', 'store', 'Exhibit', '?type=exhibit#register'],
     ['partner', 'handshake', 'Partner', '?type=partner#register'],
     ['volunteer', 'heart', 'Volunteer', '?type=volunteer#register'],
@@ -64,7 +64,7 @@ export function GetInvolved({ lang }: Props) {
             <ChapterLabel n={2} label="Register" />
             <Headline id="register-h" text="Tell us how you’d" accent="like to join." className="mt-6" />
             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
-              One form for every way in: register as a delegate, volunteer, exhibit or partner. Pick yours, tell us a little about you, and we’ll write back.
+              One form for every way in: register as a delegate, volunteer, exhibit or partner. Pick yours above, tell us a little about you, and we’ll write back.
             </p>
           </div>
           <InterestForm />

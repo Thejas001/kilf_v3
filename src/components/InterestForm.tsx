@@ -11,27 +11,12 @@ const REDIRECT_MS = 3000;
 /** Browser calls go through the /backend rewrite (next.config.mjs), like bookings. */
 const ENDPOINT = `${BACKEND_PROXY}/api/early-bird`;
 
-const TYPES = [
-  { value: 'REGISTER', label: 'Register', hint: 'Be a delegate at the first edition' },
-  { value: 'VOLUNTEER', label: 'Volunteer', hint: 'Hospitality, stage and guest care' },
-  { value: 'EXHIBIT', label: 'Exhibit', hint: 'Publishers, artists and food stalls' },
-  { value: 'PARTNER', label: 'Partner', hint: 'Put your brand on the shore' },
-  { value: 'INFLUENCER', label: 'Influencer', hint: 'Create and share the festival with your audience' },
-] as const;
+/** Values the backend accepts for `interestType`. */
+const TYPES = ['REGISTER', 'VOLUNTEER', 'EXHIBIT', 'PARTNER', 'INFLUENCER'] as const;
 
 const AGE_GROUPS = ['Under 18', '18-24', '25-34', '35-44', '45-59', '60+'];
 
-const INTERESTS = [
-  { value: 'AUTHOR_TALKS', label: 'Author talks' },
-  { value: 'KHASAKKINTE_ITHIHASAM', label: 'Khasakkinte Ithihasam' },
-  { value: 'MUSIC_EVENINGS', label: 'Music evenings' },
-  { value: 'BOOK_FAIR', label: 'Book fair' },
-  { value: 'OPEN_MIC_POETRY', label: 'Open mic & poetry' },
-  { value: 'NEW_YEARS_EVE', label: "New Year's Eve" },
-  { value: 'WORKSHOPS', label: 'Workshops' },
-];
-
-type TypeValue = (typeof TYPES)[number]['value'];
+type TypeValue = (typeof TYPES)[number];
 type Status = 'idle' | 'sending' | 'done';
 
 const control =
@@ -42,16 +27,16 @@ const CHIP =
 
 export function InterestForm() {
   const [type, setType] = useState<TypeValue>('REGISTER');
-  const [interests, setInterests] = useState<string[]>([]);
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
   const nameRef = useRef<HTMLInputElement>(null);
 
-  // Links like /get-involved?type=volunteer#register preselect the option.
+  // The type comes only from the link, e.g. /get-involved?type=volunteer#register;
+  // without one it stays REGISTER.
   useEffect(() => {
     const want = new URLSearchParams(window.location.search).get('type')?.toUpperCase();
-    const match = TYPES.find((t) => t.value === want);
-    if (match) setType(match.value);
+    const match = TYPES.find((t) => t === want);
+    if (match) setType(match);
 
     // Arriving via #register (the Get involved CTAs): start on Name, not whichever
     // field the browser or autofill would otherwise land on (e.g. WhatsApp on mobile).
@@ -69,8 +54,6 @@ export function InterestForm() {
     return () => clearTimeout(t);
   }, [status]);
 
-  const toggle = (v: string) => setInterests((cur) => (cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]));
-
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
@@ -83,7 +66,7 @@ export function InterestForm() {
       email: text('email'),
       townOrCity: text('townOrCity'),
       ageGroup: text('ageGroup'),
-      interests,
+      interests: [], // No longer asked; kept so the API payload shape is unchanged.
     };
     setError('');
     setStatus('sending');
@@ -160,44 +143,6 @@ export function InterestForm() {
           </div>
         </fieldset>
       </div>
-
-      <fieldset className="mt-5">
-        <legend className="text-sm font-semibold text-navy">
-          I’d like to <span className="text-coral-ink" aria-hidden="true">*</span>
-        </legend>
-        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
-          {TYPES.map((t) => (
-            <label key={t.value} className="cursor-pointer">
-              <input type="radio" name="interestType" value={t.value} checked={type === t.value} onChange={() => setType(t.value)} className="peer sr-only" />
-              <span className={[CHIP, 'flex h-11 items-center justify-center'].join(' ')}>{t.label}</span>
-            </label>
-          ))}
-        </div>
-        <p className="mt-2 text-sm text-muted">{TYPES.find((t) => t.value === type)?.hint}</p>
-      </fieldset>
-
-      <fieldset className="mt-5">
-        <legend className="text-sm font-semibold text-navy">
-          What interests you? <span className="font-normal text-muted">(pick any)</span>
-        </legend>
-        <div className="mt-2 flex flex-wrap gap-2.5">
-          {INTERESTS.map((i) => {
-            const on = interests.includes(i.value);
-            return (
-              <label
-                key={i.value}
-                className={[
-                  'cursor-pointer rounded-full border px-3.5 py-2 text-[0.9rem] font-medium shadow-sm transition-all duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue/40',
-                  on ? 'border-blue bg-blue text-white shadow-lg' : 'border-navy/15 bg-white text-navy hover:-translate-y-0.5 hover:border-blue/50',
-                ].join(' ')}
-              >
-                <input type="checkbox" checked={on} onChange={() => toggle(i.value)} className="sr-only" />
-                {i.label}
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
 
       {error && (
         <p role="alert" className="mt-5 border-l-2 border-coral-ink bg-coral-soft px-4 py-3 text-sm font-semibold text-coral-deep">

@@ -19,7 +19,7 @@ export function Contact({ lang }: Props) {
   const topics: [string, string, string, string][] = [
     ['Media & press', 'Interviews, press passes and images.', mail('KILF 2027: media'), 'Email the team'],
     ['Partnerships', 'Tiers, benefits and the full proposal.', lp('/partners#enquire'), 'Partner with KILF'],
-    ['Volunteering', 'Hospitality, stage and guest care.', lp('/get-involved#volunteer'), 'Volunteer'],
+    ['Volunteering', 'Hospitality, stage and guest care.', lp('/get-involved?type=volunteer#register'), 'Volunteer'],
     ['Speakers & ideas', 'Suggest a speaker, a session or a book.', mail('KILF 2027: speaker or session idea'), 'Send an idea'],
     ['Tickets & passes', 'Passes, theatre tickets and group bookings.', lp('/passes'), 'See passes'],
     ['Access', 'Anything that would make your visit easier.', mail('KILF 2027: access needs'), 'Tell us'],
